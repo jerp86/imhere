@@ -1,6 +1,7 @@
 import { Alert } from "react-native";
+import type { Props } from "./types";
 
-export function handleParticipantAdd(name: string, participants: Array<string>) {
+export function handleParticipantAdd({ name, participants, setParticipants }: Props) {
   if (!name) {
     return Alert.alert(
       "Nome do Participante obrigatório",
@@ -15,5 +16,5 @@ export function handleParticipantAdd(name: string, participants: Array<string>) 
     );
   }
 
-  return name;
+  setParticipants((prevState: Array<string>) => [...prevState, name]);
 }
