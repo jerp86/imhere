@@ -5,7 +5,13 @@ import { handleParticipantAdd, handleParticipantRemove } from "./utils";
 import { useState } from "react";
 
 export function Home() {
-  const [participants, setParticipants] = useState<string[]>(['Jerp']);
+  const [participants, setParticipants] = useState<string[]>([]);
+  const [participantName, setParticipantName] = useState<string>('');
+
+  function onAdd() {
+    handleParticipantAdd({ name: participantName, participants, setParticipants });
+    setParticipantName('');
+  }
 
   return (
     <View style={styles.container}>
@@ -17,11 +23,13 @@ export function Home() {
           style={styles.input}
           placeholder="Nome do participante"
           placeholderTextColor="#6b6b6b"
+          onChangeText={setParticipantName}
+          value={participantName}
         />
 
         <TouchableOpacity
           style={styles.button}
-          onPress={() => handleParticipantAdd({ name: 'José', participants, setParticipants })}
+          onPress={onAdd}
         >
           <Text style={styles.buttonText}>+</Text>
         </TouchableOpacity>
