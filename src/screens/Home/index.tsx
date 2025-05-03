@@ -21,11 +21,11 @@ export function Home() {
         </TouchableOpacity>
       </View>
 
-      <Participant />
-      <Participant />
-      <Participant />
-      <Participant />
-      <Participant />
+      <Participant name="Jerp" />
+      <Participant name="José" />
+      <Participant name="Eduardo" />
+      <Participant name="Rodrigues" />
+      <Participant name="Pinto" />
     </View>
   );
 }
