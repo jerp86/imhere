@@ -1,7 +1,7 @@
 import { Text, TextInput, TouchableOpacity, View } from "react-native";
 import { Participant } from "../components";
 import { styles } from "./styles";
-import { handleParticipantAdd } from "./utils";
+import { handleParticipantAdd, handleParticipantRemove } from "./utils";
 
 export function Home() {
   return (
@@ -21,11 +21,7 @@ export function Home() {
         </TouchableOpacity>
       </View>
 
-      <Participant name="Jerp" />
-      <Participant name="José" />
-      <Participant name="Eduardo" />
-      <Participant name="Rodrigues" />
-      <Participant name="Pinto" />
+      <Participant name="Jerp" onRemove={handleParticipantRemove} />
     </View>
   );
 }
