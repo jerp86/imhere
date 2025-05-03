@@ -41,7 +41,7 @@ export function Home() {
         renderItem={({ item: name }) => (
           <Participant
             name={name}
-            onRemove={() => handleParticipantRemove(name)}
+            onRemove={() => handleParticipantRemove({ name, setParticipants })}
           />
         )}
         showsVerticalScrollIndicator={false}
