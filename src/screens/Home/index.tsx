@@ -2,9 +2,10 @@ import { FlatList, Text, TextInput, TouchableOpacity, View } from "react-native"
 import { Participant } from "../components";
 import { styles } from "./styles";
 import { handleParticipantAdd, handleParticipantRemove } from "./utils";
+import { useState } from "react";
 
 export function Home() {
-  const participants = ["Jerp", "José", "Eduardo", "Rodrigues", "Pinto", "Júnior", "Maria", "João", "Pedro", "Lucas", "Ana", "Clara", "Fernando", "Juliano", "Patrícia", "Roberto"];
+  const [participants, setParticipants] = useState<string[]>(['Jerp']);
 
   return (
     <View style={styles.container}>
@@ -18,7 +19,10 @@ export function Home() {
           placeholderTextColor="#6b6b6b"
         />
 
-        <TouchableOpacity style={styles.button} onPress={() => handleParticipantAdd("Jerp", participants)}>
+        <TouchableOpacity
+          style={styles.button}
+          onPress={() => handleParticipantAdd({ name: 'José', participants, setParticipants })}
+        >
           <Text style={styles.buttonText}>+</Text>
         </TouchableOpacity>
       </View>
