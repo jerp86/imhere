@@ -4,7 +4,7 @@ import type { Props } from "./types";
 export function handleParticipantAdd({ name, participants, setParticipants }: Props) {
   if (!name) {
     return Alert.alert(
-      "Nome do Participante obrigatório",
+      "Nome obrigatório",
       "Para inserir um novo participante, é necessário informar o nome.",
     );
   }
