@@ -1,6 +1,6 @@
 type Props = {
   name: string;
-  onRemove: (name: string) => void;
+  onRemove: VoidFunction;
 }
 
 export type { Props };

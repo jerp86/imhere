@@ -12,7 +12,7 @@ export function Participant({
         {name}
       </Text>
 
-      <TouchableOpacity style={styles.button} onPress={() => onRemove(name)}>
+      <TouchableOpacity style={styles.button} onPress={onRemove}>
         <Text style={styles.buttonText}>-</Text>
       </TouchableOpacity>
     </View>

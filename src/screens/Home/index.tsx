@@ -1,9 +1,11 @@
-import { Text, TextInput, TouchableOpacity, View } from "react-native";
+import { ScrollView, Text, TextInput, TouchableOpacity, View } from "react-native";
 import { Participant } from "../components";
 import { styles } from "./styles";
 import { handleParticipantAdd, handleParticipantRemove } from "./utils";
 
 export function Home() {
+  const participants = ["Jerp", "José", "Eduardo", "Rodrigues", "Pinto", "Júnior", "Maria", "João", "Pedro", "Lucas", "Ana", "Clara", "Fernando", "Juliano", "Patrícia", "Roberto"];
+
   return (
     <View style={styles.container}>
       <Text style={styles.eventName}>Nome do evento</Text>
@@ -21,7 +23,15 @@ export function Home() {
         </TouchableOpacity>
       </View>
 
-      <Participant name="Jerp" onRemove={handleParticipantRemove} />
+      <ScrollView showsVerticalScrollIndicator={false}>
+        {participants.map((participant) => (
+          <Participant
+            key={participant}
+            name={participant}
+            onRemove={() => handleParticipantRemove(participant)}
+          />
+        ))}
+      </ScrollView>
     </View>
   );
 }
