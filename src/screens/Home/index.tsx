@@ -18,7 +18,7 @@ export function Home() {
           placeholderTextColor="#6b6b6b"
         />
 
-        <TouchableOpacity style={styles.button} onPress={handleParticipantAdd}>
+        <TouchableOpacity style={styles.button} onPress={() => handleParticipantAdd("Jerp", participants)}>
           <Text style={styles.buttonText}>+</Text>
         </TouchableOpacity>
       </View>
