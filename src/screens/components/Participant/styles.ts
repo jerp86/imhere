@@ -15,16 +15,4 @@ export const styles = StyleSheet.create({
     color: '#FDFCFE',
     marginLeft: 16
   },
-  buttonText: {
-    color: '#FDFCFE',
-    fontSize: 24
-  },
-  button: {
-    width: 56,
-    height: 56,
-    borderRadius: 5,
-    backgroundColor: '#E23C44',
-    alignItems: 'center',
-    justifyContent: 'center'
-  },
 });

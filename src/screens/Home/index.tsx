@@ -1,5 +1,5 @@
 import { FlatList, Text, TextInput, TouchableOpacity, View } from "react-native";
-import { Participant } from "../components";
+import { Button, Participant } from "../components";
 import { styles } from "./styles";
 import { handleParticipantAdd, handleParticipantRemove } from "./utils";
 import { useState } from "react";
@@ -8,7 +8,7 @@ export function Home() {
   const [participants, setParticipants] = useState<string[]>([]);
   const [participantName, setParticipantName] = useState<string>('');
 
-  function onAdd() {
+  function handleAdd() {
     handleParticipantAdd({ name: participantName, participants, setParticipants });
     setParticipantName('');
   }
@@ -27,12 +27,7 @@ export function Home() {
           value={participantName}
         />
 
-        <TouchableOpacity
-          style={styles.button}
-          onPress={onAdd}
-        >
-          <Text style={styles.buttonText}>+</Text>
-        </TouchableOpacity>
+        <Button onPress={handleAdd} text="+" />
       </View>
 
       <FlatList

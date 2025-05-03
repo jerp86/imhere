@@ -1,4 +1,5 @@
-import { Text, TouchableOpacity, View } from "react-native";
+import { Text, View } from "react-native";
+import { Button } from "../Button";
 import { styles } from "./styles";
 import type { Props } from "./types";
 
@@ -12,9 +13,7 @@ export function Participant({
         {name}
       </Text>
 
-      <TouchableOpacity style={styles.button} onPress={onRemove}>
-        <Text style={styles.buttonText}>-</Text>
-      </TouchableOpacity>
+      <Button onPress={onRemove} text="-" isAdd={false} />
     </View>
   );
 }
